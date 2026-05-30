@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Research Survey — Life as an Older Adult</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Inter',sans-serif;background:#F1F5F9;min-height:100vh;padding:20px;}
+.form-container{max-width:680px;margin:0 auto;}
+
+.form-header{background:linear-gradient(135deg,#1A365D,#2F68BB);border-radius:20px;padding:28px;margin-bottom:20px;text-align:center;}
+.fh-logo{font-size:36px;margin-bottom:8px;}
+.fh-title{font-size:22px;font-weight:900;color:#fff;margin-bottom:6px;}
+.fh-sub{font-size:13px;color:rgba(255,255,255,0.65);line-height:1.6;}
+.fh-pills{display:flex;justify-content:center;gap:8px;margin-top:14px;flex-wrap:wrap;}
+.fh-pill{font-size:11px;font-weight:600;padding:4px 12px;border-radius:20px;background:rgba(255,255,255,0.15);color:#fff;}
+
+.progress-wrap{margin-bottom:16px;}
+.progress-bar{background:#E2E8F0;border-radius:50px;height:7px;overflow:hidden;}
+.progress-fill{height:100%;background:linear-gradient(90deg,#0D9488,#1A365D);border-radius:50px;width:0%;transition:width .3s;}
+.progress-text{font-size:10px;color:#64748B;text-align:center;margin-top:5px;}
+
+.important-note{background:#FFF5F5;border:1.5px solid #FCA5A5;border-radius:14px;padding:14px 16px;margin-bottom:16px;}
+.in-title{font-size:12px;font-weight:700;color:#DC2626;margin-bottom:4px;}
+.in-text{font-size:11px;color:#7F1D1D;line-height:1.6;}
+
+.section-header{background:#fff;border-radius:14px;padding:11px 16px;margin-bottom:8px;border-left:4px solid #0D9488;display:flex;align-items:center;gap:8px;}
+.sh-icon{font-size:18px;}
+.sh-title{font-size:13px;font-weight:700;color:#1A365D;}
+
+.q-card{background:#fff;border-radius:16px;padding:18px 20px;margin-bottom:12px;box-shadow:0 2px 8px rgba(26,54,93,0.06);border:1px solid #E2E8F0;}
+.q-header{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;}
+.q-num{width:28px;height:28px;background:#1A365D;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;flex-shrink:0;margin-top:2px;}
+.q-num.star{background:#D97706;}
+.q-text{font-size:14px;font-weight:700;color:#111827;line-height:1.5;flex:1;}
+
+.options-grid{display:flex;flex-wrap:wrap;gap:8px;padding-left:38px;}
+.opt-btn{padding:8px 14px;border-radius:10px;border:1.5px solid #E2E8F0;background:#F8F9FA;font-family:'Inter',sans-serif;font-size:12px;font-weight:600;color:#374151;cursor:pointer;transition:all .2s;text-align:left;}
+.opt-btn:hover{border-color:#0D9488;background:#E0F2F1;color:#065F46;}
+.opt-btn.selected{border-color:#1A365D;background:#EEF3FA;color:#1A365D;}
+
+.other-field{display:none;margin-top:8px;padding-left:38px;}
+.other-field.visible{display:block;}
+.other-input{width:100%;padding:9px 12px;border-radius:10px;border:1.5px solid #E2E8F0;font-family:'Inter',sans-serif;font-size:12px;color:#374151;background:#F8F9FA;}
+.other-input:focus{outline:none;border-color:#0D9488;}
+
+.open-text{width:100%;padding:10px 12px;border-radius:10px;border:1.5px solid #E2E8F0;font-family:'Inter',sans-serif;font-size:13px;color:#374151;resize:vertical;min-height:80px;background:#F8F9FA;margin-left:0;}
+.open-text:focus{outline:none;border-color:#0D9488;}
+
+.submit-section{text-align:center;margin-top:24px;}
+.submit-btn{background:linear-gradient(135deg,#1A365D,#2F68BB);color:#fff;border:none;padding:16px 48px;border-radius:50px;font-family:'Inter',sans-serif;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 4px 16px rgba(26,54,93,0.3);transition:all .2s;}
+.submit-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(26,54,93,0.4);}
+.submit-note{font-size:11px;color:#64748B;margin-top:8px;}
+
+.success-msg{display:none;background:linear-gradient(135deg,#065F46,#0D9488);border-radius:20px;padding:32px;text-align:center;color:#fff;margin-top:20px;}
+.sm-icon{font-size:48px;margin-bottom:12px;}
+.sm-title{font-size:22px;font-weight:900;margin-bottom:8px;}
+.sm-sub{font-size:14px;color:rgba(255,255,255,0.75);line-height:1.6;}
+</style>
+</head>
+<body>
+<div class="form-container">
+
+<div class="form-header">
+  <div class="fh-logo">👴👵</div>
+  <div class="fh-title">Research Survey — Life as an Older Adult</div>
+  <div class="fh-sub">We are researching the needs and daily experiences of older adults worldwide.<br>This survey is fully anonymous and takes about 5 minutes.</div>
+  <div class="fh-pills">
+    <span class="fh-pill">🔒 Fully Anonymous</span>
+    <span class="fh-pill">⏱ 5 Minutes</span>
+    <span class="fh-pill">📊 16 Questions</span>
+  </div>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-bar"><div class="progress-fill" id="progress-bar"></div></div>
+  <div class="progress-text" id="progress-text">0 of 16 questions completed</div>
+</div>
+
+<div class="important-note">
+  <div class="in-title">⚠️ Important</div>
+  <div class="in-text">This questionnaire is for research purposes only. No product or solution is being promoted. All answers are completely anonymous.</div>
+</div>
+
+<!-- SECTION A -->
+<div class="section-header"><div class="sh-icon">👤</div><div class="sh-title">Part A — About You</div></div>
+
+<div class="q-card">
+  <div class="q-header"><div class="q-num">1</div><div class="q-text">What is your age?</div></div>
+  <div class="options-grid">
+    <button class="opt-btn" onclick="sel(this,'q1')">60–65</button>
+    <button class="opt-btn" onclick="sel(this,'q1')">66–70</button>
+    <button class="opt-btn" onclick="sel(this,'q1')">71–75</button>
+    <button class="opt-btn" onclick="sel(this,'q1')">76–80</button>
+    <button class="opt-btn" onclick="sel(this,'q1')">Over 80</button>
+  </div>
+</div>
+
+<div class="q-card">
+  <div class="q-header"><div class="q-num">2</div><div class="q-text">What is your gender?</div></div>
+  <div class="options-grid">
+    <button class="opt-btn" onclick="sel(this,'q2')">Male</button>
+    <button class="opt-btn" onclick="sel(this,'q2')">Female</button>
+    <button class="opt-btn" onclick="sel(this,'q2')">Prefer not to say</button>
+  </div>
+</div>
+
+<div class="q-card">
+  <div class="q-header"><div class="q-num">3</div><div class="q-text">What is your current work status?</div></div>
+  <div class="options-grid">
+    <button class="opt-btn" onclick="sel(this,'q3')">Fully retired — not working</button>
+    <button class="opt-btn" onclick="sel(this,'q3')">Retired but working part-time</button>
+    <button class="opt-btn" onclick="sel(this,'q3')">Still working full-time</button>
+    <button class="opt-btn" onclick="sel(this,'q3')">Never worked / homemaker</button>
+    <button class="opt-btn" onclick="sel(this,'q3')">Unable to work due to health</button>
+  </div>
+</div>
+
+<div class="q-card">
+  <div class="q-header"><div class="q-num">4</div><div class="q-text">Which country do you live in?</div></div>
+  <div style="padding-left:38px;">
+    <input class="other-input" placeholder="Type your country here..." oninput="answers['q3']=this.value;updateProgress();" style="width:100%;padding:9px 12px;border-radius:10px;border:1.5px solid #E2E8F0;font-family:'Inter',sans-serif;font-size:13px;background:#F8F9FA;">
+  </div>
+</div>
+
+<!-- SECTION B -->
+<div class="section-header"><div class="sh-icon">💙</div><div class="sh-title">Part B — Social Life</div></div>
+
+<div class="q-card">
+  <div class="q-header"><div class="q-num">4</div><div class="q-text">How often do you meet friends or family each week?</div></div>
+  <div class="options-grid">
+    <button class="opt-btn" onclick="sel(this,'q5')">Every day</button>
+    <button class="opt-btn" onclick="sel(this,'q5')">3–4 times</button>
+    <button class="opt-btn" onclick="sel(this,'q5')">Once or twice</button>
+    <button class="opt-btn" onclick="sel(this,'q5')">Less than once</button>
+    <button class="opt-btn" onclick="sel(this,'q5')">Almost never</button>
+  </div>
+</div>
+
+<div class="q-card">
+  <div class="q-header"><div class="q-num">5</div><div class="q-text">What do you feel is missing most from your daily life?</div></div>
+  <div class="options-grid">
+    <button class="opt-btn" onclick="sel(this,'q6')">Companionship & conversation</button>
+    <button class="opt-btn" onclick="sel(this,'q6')">Physical help</button>
+    <button class="opt-btn" onclick="sel(this,'q6')">Activities outside the home</button>
+    <button class="opt-btn" onclick="sel(this,'q6')">A sense of purpose</button>
+    <button class="opt-btn" onclick="sel(this,'q6')">Nothing — everything is fine</button>
+    <button class="opt-btn" onclick="sel(this,'q6','other-q6')">Other</button>
+  </div>
+  <div class="other-field" id="other-q6">
+    <input class="other-input" id="other-q6-text" placeholder="Please tell us more..." oninput="answers['q6']='Other: '+this.value">
+  </div>
+</div>
+
+<div class="q-card">
+  <div class="q-header"><div class="q-num">6</div><div class="q-text">If there was a safe, organised way to meet new people your age — would you be interested?</div></div>
+  <div class="options-grid">
+    <button class="opt-btn" onclick="sel(this,'q7')">Definitely yes!</button>
+    <button class="opt-btn" onclick="sel(this,'q7')">Possibly yes</button>
+    <button class="opt-btn" onclick="sel(this,'q7')">Not sure</button>
+    <button class="opt-btn" onclick="sel(this,'q7')">Not interested</button>
+  </div>
+</div>
+
+<div class="q-card">
+  <div class="q-header"><div class="q-num">7</div><div class="q-text">What concerns you most about meeting someone you don't know?</div></div>
+  <div class="options-grid">
+    <button class="opt-btn" onclick="sel(this,'q8')">I don't trust strangers</button>
+    <button class="opt-btn" onclick="sel(this,'q8')">Financial exploitation</button>
+    <button class="opt-btn" onclick="sel(this,'q8')">Physical safety</button>
+    <button class="opt-btn" onclick="sel(this,'q8')">It doesn't concern me</button>
+    <button class="opt-btn" onclick="sel(this,'q8','other-q8')">Other</button>
+  </div>
+  <div class="other-field" id="other-q8">
+    <input class="other-input" id="other-q8-text" placeholder="Please tell us more..." oninput="answers['q8']='Other: '+this.value">
+  </div>
+</div>
+
+<!-- SECTION C -->
+<div class="section-header"><div class="sh-icon">😊</div><div class="sh-title">Part C — Happiness & Free Time</div></div>
+
+<div class="q-card">
+  <div class="q-header"><div class="q-num">8</div><div class="q-text">What makes you feel truly happy?</div></div>
+  <div class="options-grid">
+    <button class="opt-btn" onclick="sel(this,'q9')">Spending time with family</button>
+    <button class="opt-btn" onclick="sel(this,'q9')">Having good friends nearby</button>
+    <button class="opt-btn" onclick="sel(this,'q9')">Being useful / helping others</button>
+    <button class="opt-btn" onclick="sel(this,'q9')">Having a pet or animal company</button>
+    <button class="opt-btn" onclick="sel(this,'q9')">Going outside / nature</button>
+    <button class="opt-btn" onclick="sel(this,'q9')">Feeling safe and cared for</button>
+    <button class="opt-btn" onclick="sel(this,'q9','other-q9')">Other</button>
+  </div>
+  <div class="other-field" id="other-q9">
+    <input class="other-input" id="other-q9-text" placeholder="What makes you happy? Tell us..." oninput="answers['q9']='Other: '+this.value">
+  </div>
+</div>
+
+<div class="q-card">
+  <div class="q-header"><div class="q-num">9</div><div class="q-text">What do you enjoy doing in your free time?</div></div>
+  <div class="options-grid">
+    <button class="opt-btn" onclick="sel(this,'q10')">Reading / watching TV</button>
+    <button class="opt-btn" onclick="sel(this,'q10')">Walking / light exercise</button>
+    <button class="opt-btn" onclick="sel(this,'q10')">Gardening</button>
+    <button class="opt-btn" onclick="sel(this,'q10')">Cooking / baking</button>
+    <button class="opt-btn" onclick="sel(this,'q10')">Talking with family or friends</button>
+    <button class="opt-btn" onclick="sel(this,'q10')">Nothing much — I stay home</button>
+    <button class="opt-btn" onclick="sel(this,'q10','other-q10')">Other</button>
+  </div>
+  <div class="other-field" id="other-q10">
+    <input class="other-input" id="other-q10-text" placeholder="What do you enjoy? Tell us..." oninput="answers['q10']='Other: '+this.value">
+  </div>
+</div>
+
+<!-- SECTION D -->
+<div class="section-header"><div class="sh-icon">📱</div><div class="sh-title">Part D — Technology</div></div>
+
+<div class="q-card">
+  <div class="q-header"><div class="q-num">10</div><div class="q-text">Do you use a smartphone?</div></div>
+  <div class="options-grid">
+    <button class="opt-btn" onclick="sel(this,'q11')">Yes, easily</button>
+    <button class="opt-btn" onclick="sel(this,'q11')">Yes, with some difficulty</button>
+    <button class="opt-btn" onclick="sel(this,'q11')">Only for calls</button>
+    <button class="opt-btn" onclick="sel(this,'q11')">Rarely</button>
+    <button class="opt-btn" onclick="sel(this,'q11')">I don't have one</button>
+  </div>
+</div>
+
+<!-- SECTION E -->
+<div class="section-header"><div class="sh-icon">🌟</div><div class="sh-title">Part E — Services</div></div>
+
+<div class="q-card">
+  <div class="q-header"><div class="q-num">11</div><div class="q-text">Would you be happy if a dog or cat visited you at home for a few hours each week?</div></div>
+  <div class="options-grid">
+    <button class="opt-btn" onclick="sel(this,'q12')">Yes, very much! 🐾</button>
+    <button class="opt-btn" onclick="sel(this,'q12')">Possibly</button>
+    <button class="opt-btn" onclick="sel(this,'q12')">Not sure</button>
+    <button class="opt-btn" onclick="sel(this,'q12')">No — allergy</button>
+    <button class="opt-btn" onclick="sel(this,'q12')">I don't like animals</button>
+  </div>
+</div>
+
+<div class="q-card">
+  <div class="q-header"><div class="q-num">12</div><div class="q-text">Would you enjoy watching a film with friends — each at home — while hearing each other?</div></div>
+  <div class="options-grid">
+    <button class="opt-btn" onclick="sel(this,'q13')">Yes, sounds fun! 🎬</button>
+    <button class="opt-btn" onclick="sel(this,'q13')">Maybe</button>
+    <button class="opt-btn" onclick="sel(this,'q13')">Not sure</button>
+    <button class="opt-btn" onclick="sel(this,'q13')">Not interested</button>
+  </div>
+</div>
+
+<div class="q-card">
+  <div class="q-header"><div class="q-num">13</div><div class="q-text">If you received a free voucher for a haircut or foot care at home — would you use it?</div></div>
+  <div class="options-grid">
+    <button class="opt-btn" onclick="sel(this,'q14')">Definitely yes! 💅</button>
+    <button class="opt-btn" onclick="sel(this,'q14')">Yes, if everything is fine</button>
+    <button class="opt-btn" onclick="sel(this,'q14')">Not sure</button>
+    <button class="opt-btn" onclick="sel(this,'q14')">No</button>
+  </div>
+</div>
+
+<!-- SECTION F -->
+<div class="section-header"><div class="sh-icon">💰</div><div class="sh-title">Part F — Payment</div></div>
+
+<div class="q-card">
+  <div class="q-header"><div class="q-num">14</div><div class="q-text">Who do you think should pay for a service that connects older adults to friends and keeps them safe?</div></div>
+  <div class="options-grid">
+    <button class="opt-btn" onclick="sel(this,'q15')">Myself</button>
+    <button class="opt-btn" onclick="sel(this,'q15')">My children / family</button>
+    <button class="opt-btn" onclick="sel(this,'q15')">National insurance / health fund</button>
+    <button class="opt-btn" onclick="sel(this,'q15')">The government</button>
+    <button class="opt-btn" onclick="sel(this,'q15')">It should be free</button>
+  </div>
+</div>
+
+<div class="q-card">
+  <div class="q-header"><div class="q-num">15</div><div class="q-text">How much would you be willing to pay per month for such a service?</div></div>
+  <div class="options-grid">
+    <button class="opt-btn" onclick="sel(this,'q16')">£0 / $0 — I would not pay</button>
+    <button class="opt-btn" onclick="sel(this,'q16')">Up to £8 / $10</button>
+    <button class="opt-btn" onclick="sel(this,'q16')">£8–15 / $10–20</button>
+    <button class="opt-btn" onclick="sel(this,'q16')">£15–25 / $20–35</button>
+    <button class="opt-btn" onclick="sel(this,'q16')">More than £25 / $35</button>
+  </div>
+</div>
+
+<!-- OPEN -->
+<div class="section-header"><div class="sh-icon">💬</div><div class="sh-title">Open Question</div></div>
+
+<div class="q-card">
+  <div class="q-header"><div class="q-num star">★</div><div class="q-text">What one thing would make you feel less lonely and happier in your daily life?</div></div>
+  <textarea class="open-text" placeholder="Write freely here — every answer helps us enormously..." id="open-answer"></textarea>
+</div>
+
+<div class="submit-section">
+  <button class="submit-btn" onclick="submitForm()">Submit Survey ✓</button>
+  <div class="submit-note">Thank you very much! Your answers help us enormously.</div>
+</div>
+
+<div class="success-msg" id="success-msg">
+  <div class="sm-icon">🙏</div>
+  <div class="sm-title">Thank You!</div>
+  <div class="sm-sub">Your answers have been received and will help our research greatly.<br>You are making a real difference.</div>
+</div>
+
+</div>
+
+<script>
+const answers = {};
+const TOTAL = 16;
+
+function sel(btn, qId, otherId) {
+  const grid = btn.closest('.options-grid');
+  grid.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  answers[qId] = btn.textContent.trim();
+
+  // Hide all other fields in this card
+  const card = btn.closest('.q-card');
+  card.querySelectorAll('.other-field').forEach(f => f.classList.remove('visible'));
+
+  // Show other field if needed
+  if (otherId) {
+    const otherDiv = document.getElementById(otherId);
+    if (otherDiv) {
+      otherDiv.classList.add('visible');
+      otherDiv.querySelector('input').focus();
+    }
+  }
+  updateProgress();
+}
+
+function updateProgress() {
+  const answered = Object.keys(answers).filter(k => k.startsWith('q')).length;
+  const pct = Math.round((answered / TOTAL) * 100);
+  document.getElementById('progress-bar').style.width = pct + '%';
+  document.getElementById('progress-text').textContent = answered + ' of ' + TOTAL + ' questions completed';
+}
+
+function submitForm() {
+  const data = { ...answers };
+  const openEl = document.getElementById('open-answer');
+  if (openEl && openEl.value) data['open_answer'] = openEl.value;
+
+  fetch('https://formspree.io/f/maqkkjpb', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify(data)
+  }).finally(() => {
+    document.querySelector('.submit-section').style.display = 'none';
+    const s = document.getElementById('success-msg');
+    s.style.display = 'block';
+    s.scrollIntoView({ behavior: 'smooth' });
+  });
+}
+</script>
+</body>
+</html>
